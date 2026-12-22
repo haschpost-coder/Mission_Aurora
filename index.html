@@ -976,6 +976,37 @@
 @media(prefers-reduced-motion:reduce){.mission-lamp.online .lamp-icon,.system-node.online .lamp-icon,#gameApp .mission-lamp.online:after{animation:none!important}}
 @media(forced-colors:active){#gameApp .top .mission-lamp.online,.system-node.online{border:3px solid Highlight;color:Highlight}#gameApp .mission-lamp.online:after{animation:none;box-shadow:none}.mission-lamp.online .lamp-icon,.system-node.online .lamp-icon{animation:none;filter:none}}
 </style>
+
+<style>
+/* The exact same palette as the persistent control lamps. */
+#rewardDialog{--reward-rgb:var(--lamp-rgb,164 246 168);background:radial-gradient(ellipse at 50% 40%,rgb(var(--reward-rgb) / .16),#030609 75%);color:#e6edf0}
+#rewardDialog .reward-kicker,#rewardDialog #rewardTitle{color:rgb(var(--reward-rgb))}
+#rewardDialog #rewardTitle{text-shadow:0 0 25px rgb(var(--reward-rgb) / .42)}
+#rewardDialog #rewardSummary,#rewardDialog .reward-next{color:#e2ebef}
+#rewardDialog .reward-system-list li{background:rgb(var(--reward-rgb) / .075);border-color:rgb(var(--reward-rgb) / .48);color:#edf3f4}
+#rewardDialog .reward-system-list strong{color:rgb(var(--reward-rgb))}
+#rewardDialog #rewardContinue{background:rgb(var(--reward-rgb) / .15);border-color:rgb(var(--reward-rgb) / .85);color:#f4f9fa;box-shadow:0 0 13px rgb(var(--reward-rgb) / .15)}
+#rewardDialog #rewardContinue:hover{background:rgb(var(--reward-rgb) / .23)}
+#rewardDialog #rewardContinue:focus-visible{outline:2px solid rgb(var(--reward-rgb));outline-offset:3px}
+#rewardDialog .reward-art{color:rgb(var(--reward-rgb))}
+#rewardDialog .reward-radar .ring{border-color:rgb(var(--reward-rgb));box-shadow:0 0 14px rgb(var(--reward-rgb) / .37)}
+#rewardDialog .radar-center{background:rgb(var(--reward-rgb) / .20);border-color:rgb(var(--reward-rgb));box-shadow:0 0 26px rgb(var(--reward-rgb) / .68)}
+#rewardDialog .radar-stem{background:rgb(var(--reward-rgb));box-shadow:0 0 10px rgb(var(--reward-rgb) / .6)}
+#rewardDialog .reward-battery{border-color:rgb(var(--reward-rgb));box-shadow:0 0 35px rgb(var(--reward-rgb) / .35)}
+#rewardDialog .reward-battery:after,#rewardDialog .reward-battery i{background:rgb(var(--reward-rgb))}
+#rewardDialog .reward-battery i{box-shadow:0 0 12px rgb(var(--reward-rgb) / .65)}
+#rewardDialog .reward-modules div{border-color:rgb(var(--reward-rgb) / .85);background:rgb(var(--reward-rgb) / .12)}
+#rewardDialog .reward-modules i{background:rgb(var(--reward-rgb));box-shadow:0 0 19px rgb(var(--reward-rgb) / .66)}
+#rewardDialog .reward-net::before{background:rgb(var(--reward-rgb));box-shadow:0 0 14px rgb(var(--reward-rgb) / .75)}
+#rewardDialog .reward-net i{background:rgb(var(--reward-rgb));border-color:#422941;box-shadow:0 0 20px rgb(var(--reward-rgb) / .75)}
+/* Mission 5 starts in red, then gives way to the original green reveal. */
+#auroraFinale.finale-mission-success{background:radial-gradient(ellipse at center,rgb(var(--lamp-rgb) / .20),#070306 75%)}
+#auroraFinale.finale-mission-success .finale-vignette{background:radial-gradient(ellipse at center,rgb(var(--lamp-rgb) / .07),transparent 65%)}
+#auroraFinale.finale-mission-success #finaleTitle,#auroraFinale.finale-mission-success .finale-kicker{color:rgb(var(--lamp-rgb));text-shadow:0 0 27px rgb(var(--lamp-rgb) / .50)}
+#auroraFinale.finale-mission-success .finale-details{color:#f7dce0}
+#auroraFinale.finale-mission-success .finale-exit{background:rgb(var(--lamp-rgb) / .10);border-color:rgb(var(--lamp-rgb) / .60);color:#f7dce0}
+@media(forced-colors:active){#rewardDialog,#auroraFinale.finale-mission-success{background:Canvas;color:CanvasText}#rewardDialog #rewardTitle,#auroraFinale.finale-mission-success #finaleTitle{text-shadow:none;color:CanvasText}#rewardDialog #rewardContinue{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}}
+</style>
 </head>
 <body>
 <section id="missionIntro" class="aurora-intro" aria-labelledby="introTitle">
@@ -1726,6 +1757,7 @@ let ix=flat.findIndex(x=>x.ci===state.c&&x.ti===state.t);load(ix>=0&&canOpen(ix)
  }
  function open(i){
   if(i<0||i>3||!phaseComplete(missionPhases[i])||dialog.open)return;
+  dialog.className='lamp-color-'+i;
   returnFocus=document.activeElement;
   $('rewardKicker').textContent='MISSION '+String(i+1).padStart(2,'0')+' · ERFOLGREICH';
   $('rewardTitle').textContent=titles[i];$('rewardSummary').textContent=summaries[i];
@@ -1795,6 +1827,7 @@ let ix=flat.findIndex(x=>x.ci===state.c&&x.ti===state.t);load(ix>=0&&canOpen(ix)
   window.cancelAnimationFrame(frame);frame=0;previous=0;
  }
  function reveal(){
+  dialog.classList.remove('lamp-color-4','finale-mission-success');
   phase='reveal';
   label.textContent='VERBORGENES SYSTEM · AKTIV';
   title.textContent='DIE MATRIX IST WIEDER ONLINE.';
@@ -1854,7 +1887,7 @@ let ix=flat.findIndex(x=>x.ci===state.c&&x.ti===state.t);load(ix>=0&&canOpen(ix)
  function open(){
   if(dialog.open||!flat.every(x=>missionRecord(x.key)))return;
   stop();returnFocus=document.activeElement;phase='intro';
-  dialog.classList.remove('finale-dimming');dialog.setAttribute('aria-labelledby','finaleTitle');
+  dialog.classList.remove('finale-dimming');dialog.classList.add('lamp-color-4','finale-mission-success');dialog.setAttribute('aria-labelledby','finaleTitle');
   message.hidden=false;choice.hidden=true;ending.hidden=true;endingTitle.textContent='';
   blue.disabled=false;red.disabled=false;
   label.textContent='AURORA · MISSIONSABSCHLUSS';
@@ -1864,6 +1897,7 @@ let ix=flat.findIndex(x=>x.ci===state.c&&x.ti===state.t);load(ix>=0&&canOpen(ix)
   dialog.showModal();resize();exit.focus();
   if(stillMode()){draw(0);reveal();return;}
   later(1600,()=>{
+   dialog.classList.remove('lamp-color-4','finale-mission-success');
    label.textContent='UNBEKANNTES SYSTEM ERKANNT';
    title.textContent='VERBINDUNG WIRD HERGESTELLT …';
    details.textContent='Zugriff auf zentrales Kontrollnetz.';
