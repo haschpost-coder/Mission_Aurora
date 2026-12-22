@@ -1007,6 +1007,16 @@
 #auroraFinale.finale-mission-success .finale-exit{background:rgb(var(--lamp-rgb) / .10);border-color:rgb(var(--lamp-rgb) / .60);color:#f7dce0}
 @media(forced-colors:active){#rewardDialog,#auroraFinale.finale-mission-success{background:Canvas;color:CanvasText}#rewardDialog #rewardTitle,#auroraFinale.finale-mission-success #finaleTitle{text-shadow:none;color:CanvasText}#rewardDialog #rewardContinue{border:1px solid ButtonText;color:ButtonText;background:ButtonFace}}
 </style>
+
+<style>
+/* All twenty station segments inherit their own mission's lamp colour. */
+#gameApp .station .module.online{background:rgb(var(--lamp-rgb));border-color:rgb(var(--lamp-rgb));box-shadow:0 0 7px rgb(var(--lamp-rgb) / .55),inset 0 1px 2px #ffffff38}
+#gameApp .station .module.current{background:rgb(var(--lamp-rgb) / .18);border-color:rgb(var(--lamp-rgb) / .9);box-shadow:0 0 5px rgb(var(--lamp-rgb) / .3);animation:moduleMissionPulse 2.8s ease-in-out infinite}
+@keyframes moduleMissionPulse{0%,100%{box-shadow:0 0 3px rgb(var(--lamp-rgb) / .22)}50%{box-shadow:0 0 8px rgb(var(--lamp-rgb) / .65)}}
+#gameApp .stationlegend i:not(.pending){background:linear-gradient(90deg,#56beff,#ffde48,#ff9448,#f074f5,#ff5369);width:18px}
+@media(prefers-reduced-motion:reduce){#gameApp .station .module.current{animation:none}}
+@media(forced-colors:active){#gameApp .station .module.online{background:Highlight;border-color:Highlight;box-shadow:none}#gameApp .station .module.current{border-color:Highlight;animation:none}}
+</style>
 </head>
 <body>
 <section id="missionIntro" class="aurora-intro" aria-labelledby="introTitle">
@@ -1541,7 +1551,7 @@ function renderNav(){
  $('score').textContent=done+' / '+total;$('fill').style.width=100*done/total+'%';$('online').textContent=online+' / '+chapters.length+' online';$('finish').classList.toggle('show',done===total);
  $('chapters').replaceChildren();chapters.forEach((c,i)=>{const pi=phaseIndex(i),p=missionPhases[pi];if(i===p.start){const g=document.createElement('div');g.className='chapter-group'+(pi===phaseIndex(flat[current].ci)?' current':'')+(phaseComplete(p)?' achieved':'');g.textContent=(phaseComplete(p)?'✓ ':'')+'MISSION '+(pi+1)+' · '+p.title;$('chapters').append(g)}const b=document.createElement('button'),count=c.tasks.filter((_,j)=>state.done[i+'-'+j]).length,ix=flat.findIndex(x=>x.ci===i),open=flat.findIndex(x=>x.ci===i&&!state.done[x.key]&&canOpen(flat.indexOf(x)));
  b.className='chapter'+(i===flat[current].ci?' active':'')+(count===c.tasks.length?' done':'');b.disabled=!canOpen(ix);const status=document.createElement('span');status.className='status';status.textContent=count===c.tasks.length?'✓':'';const label=document.createElement('span');label.textContent=c.name;const small=document.createElement('small');small.textContent=count+'/'+c.tasks.length;b.append(status,label,small);b.onclick=()=>load(open>=0?open:ix);$('chapters').append(b)});
- $('modules').replaceChildren();chapters.forEach((c,i)=>{const d=document.createElement('div');d.className='module'+(completed(i)?' online':i===flat[current].ci?' current':'');d.title=c.module+(completed(i)?' – online':' – ausstehend');$('modules').append(d)});
+ $('modules').replaceChildren();chapters.forEach((c,i)=>{const d=document.createElement('div');d.className='module lamp-color-'+phaseIndex(i)+(completed(i)?' online':i===flat[current].ci?' current':'');d.title=c.module+(completed(i)?' – online':' – ausstehend');$('modules').append(d)});
  $('tasknav').replaceChildren();const obj=flat[current];obj.c.tasks.forEach((t,i)=>{const ix=flat.findIndex(x=>x.ci===obj.ci&&x.ti===i);const b=document.createElement('button');b.textContent=(state.done[flat[ix].key]?'✓ ':'')+'Aufgabe '+(i+1);b.className=(ix===current?' active':'')+(state.done[flat[ix].key]?' done':'');b.disabled=!canOpen(ix);b.onclick=()=>load(ix);$('tasknav').append(b)});const count=document.createElement('span');count.className='counter';count.textContent='Aufgabe '+(current+1)+' von '+total;$('tasknav').append(count);
  $('prev').disabled=current===0||!canOpen(current-1);$('next').disabled=current===total-1?done!==total:!canOpen(current+1);$('next').textContent=current===total-1?'Finale':'Weiter →';
 }
