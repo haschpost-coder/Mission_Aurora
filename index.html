@@ -1035,13 +1035,45 @@
  #gameApp #description .task-identifier,#gameApp #hintbox .task-identifier{color:CanvasText;text-decoration:underline}
 }
 </style>
-</head>
+<style>
+#missionIntro .system-map,#missionIntro .intro-missions img{display:none!important}
+#missionIntro .intro-top{padding:4px 1vw;gap:1vw;flex-wrap:wrap}
+#missionIntro .intro-actions{gap:1vw}
+#introProgress{order:-1}
+#startMission{padding:8px 15px;font-size:15px;min-height:0}
+#missionIntro .intro-content{margin:0;width:100%;padding:1vh 1vw;gap:1vh;flex:none}
+#missionIntro .intro-brief,#missionIntro ol{gap:.7vw}
+#missionIntro .intro-section,#missionIntro li{padding:1vh .85vw}
+#missionIntro li{gap:.55vh;border-top:2px solid var(--tone)}
+.intro-missions li:nth-child(1){--tone:#84cbff}
+.intro-missions li:nth-child(2){--tone:#ffda70}
+.intro-missions li:nth-child(3){--tone:#89ec97}
+.intro-missions li:nth-child(4){--tone:#d7acff}
+.intro-missions li:nth-child(5){--tone:#ff928f}
+#missionIntro .intro-phase-number{color:var(--tone)}
+#missionIntro h2{margin-bottom:.65vh;font-size:clamp(16px,2.4vh,24px)}
+@media(min-width:901px){
+#missionIntro .intro-hero{flex:1;min-height:0;padding:1vh 2vw}
+#missionIntro .intro-hero-copy{width:48%}
+#missionIntro h1{font-size:clamp(36px,min(5vw,8vh),90px);margin-bottom:1vh}
+#missionIntro .intro-kicker{margin-bottom:.6vh}
+#missionIntro .intro-hero p:last-child{font-size:clamp(13px,1.95vh,21px);line-height:1.28;max-width:78%}
+#missionIntro .intro-content p{font-size:clamp(12px,min(1.09vw,1.94vh),18px);line-height:1.32}
+#missionIntro li strong{min-height:2.28em;font-size:clamp(13px,2.04vh,20px);line-height:1.14}
+#missionIntro li small{font-size:clamp(11px,1.68vh,16px)}
+}
+@media(min-width:901px) and (max-width:1200px){
+#missionIntro .brand,#introProgress,#introStatus{font-size:11px}
+#missionIntro .intro-top .logo{display:none}
+}
+@media(max-width:900px){#missionIntro .intro-content{padding:12px}#missionIntro li,#missionIntro .intro-section{padding:12px}}
+</style></head>
 <body>
 <section id="missionIntro" class="aurora-intro" aria-labelledby="introTitle">
  <header class="intro-top">
    <div class="identity"><div class="logo" aria-hidden="true">&lt;/&gt;</div><div class="brand">Java · 10. Jahrgangsstufe</div></div>
    <div class="intro-status" id="introStatus" aria-live="polite">Stationssysteme: 0 von 20 online</div>
- </header>
+ <div class="intro-actions"><button type="button" id="introMissionSound" aria-pressed="true">Ton: an</button><button class="intro-start" id="startMission" type="button">Mission starten <span aria-hidden="true">→</span></button><span class="intro-progress" id="introProgress">60 Aufgaben · 20 Kapitel</span></div></header>
  <div class="intro-hero">
    <div class="intro-hero-copy">
      <p class="intro-kicker">Polarstation AURORA</p>
@@ -1055,7 +1087,7 @@
    <section class="intro-section"><h2>Dein Auftrag</h2><p>Du bist Teil des Entwicklerteams. Schreibe Java-Code, prüfe die Ausgaben, behebe Fehler und stelle die einzelnen Systeme Schritt für Schritt wieder her. Jede gelöste Aufgabe bringt die Station ein Stück näher zum Normalbetrieb.</p></section>
    <section class="intro-section"><h2>Dein Ziel</h2><p>Bewältige 60 Programmieraufgaben in 20 Kapiteln. Am Ende müssen alle Stationssysteme wieder online sein und die Hauptfreigabe erfolgreich durchgeführt werden. Dazu brauchst du dein Java-Wissen – nicht Glück beim Raten.</p></section>
   </div>
-  <div class="intro-actions"><button type="button" id="introMissionSound" aria-pressed="true">Ton: an</button><button class="intro-start" id="startMission" type="button">Mission starten <span aria-hidden="true">→</span></button><span class="intro-progress" id="introProgress">60 Aufgaben · 20 Kapitel</span></div>
+  
  <section class="system-map" aria-labelledby="systemMapTitle"><div class="system-map-inner"><div class="system-map-head"><h2 id="systemMapTitle">Systemkarte der Station</h2><span id="systemMapCount">0 / 5 Missionen abgeschlossen</span></div><div class="system-map-grid"><button type="button" class="system-node lamp-color-0" id="systemNode0" disabled><span class="lamp-icon lamp-dish" aria-hidden="true"><i class="dish-bowl"></i><i class="dish-arm"></i><i class="dish-base"></i><i class="dish-wave"></i><i class="dish-wave second"></i></span><strong>Kontakt</strong><small id="systemNodeStatus0">OFFLINE</small></button><button type="button" class="system-node lamp-color-1" id="systemNode1" disabled><span class="lamp-icon lamp-battery" aria-hidden="true"><i class="battery-case"><i></i><i></i><i></i></i></span><strong>Energieversorgung</strong><small id="systemNodeStatus1">OFFLINE</small></button><button type="button" class="system-node lamp-color-2" id="systemNode2" disabled><span class="lamp-icon lamp-modules" aria-hidden="true"><i class="module-cell"></i><i class="module-cell"></i><i class="module-cell"></i><i class="module-cell"></i></span><strong>Stationssysteme</strong><small id="systemNodeStatus2">OFFLINE</small></button><button type="button" class="system-node lamp-color-3" id="systemNode3" disabled><span class="lamp-icon lamp-network" aria-hidden="true"><i class="net-line hor"></i><i class="net-line vert"></i><i class="net-node node-northern"></i><i class="net-node node-western"></i><i class="net-node node-eastern"></i><i class="net-node node-southern"></i><i class="net-node node-central"></i></span><strong>Kontrollnetz</strong><small id="systemNodeStatus3">OFFLINE</small></button><button type="button" class="system-node lamp-color-4" id="systemNode4" disabled><span class="lamp-icon lamp-power" aria-hidden="true"><i class="power-ring"></i><i class="power-stem"></i></span><strong>Hauptsystem</strong><small id="systemNodeStatus4">OFFLINE</small></button></div></div></section>
  <section class="intro-missions" aria-labelledby="phaseOverviewTitle"><h2 id="phaseOverviewTitle">Dein Einsatzplan · 5 Missionen</h2><ol><li><span class="intro-phase-number">MISSION 01</span><strong>Kontakt zur Station herstellen</strong><small>Kapitel 1–4 · 12 Aufgaben</small><p>Öffne den Wartungszugang und stelle die Verbindung zum Leitstand her. Erfasse und zeige die ersten Sensordaten an, damit die Energieversorgung überprüft werden kann.</p></li><li><span class="intro-phase-number">MISSION 02</span><strong>Energieversorgung wiederherstellen</strong><small>Kapitel 5–8 · 12 Aufgaben</small><p>Wandle Messdaten um, prüfe die Eingabekanäle und berechne die Energieversorgung. Erst dann stehen verlässliche Werte für den kontrollierten Systemstart bereit.</p></li><li><span class="intro-phase-number">MISSION 03</span><strong>Stationssysteme hochfahren</strong><small>Kapitel 9–12 · 12 Aufgaben</small><p>Verteile die Energie, programmiere die Steuerlogik und prüfe die Sicherheitsbedingungen. Starte die Module kontrolliert, damit neue Messreihen verarbeitet werden können.</p></li><li><span class="intro-phase-number">MISSION 04</span><strong>Zentrales Kontrollnetz verbinden</strong><small>Kapitel 13–17 · 15 Aufgaben</small><p>Verbinde Messspeicher, Statusbus und Diagnoseprotokoll. Stelle wiederverwendbare Funktionen bereit und behebe Softwarefehler, damit zuverlässige Messdaten für die Enddiagnose vorliegen.</p></li><li><span class="intro-phase-number">MISSION 05</span><strong>Hauptsystem freischalten</strong><small>Kapitel 18–20 · 9 Aufgaben</small><p>Analysiere die Messreihe, lokalisiere das auffällige Modul und prüfe die Stationskennung. Erst mit allen Reparaturnachweisen darf das Hauptsystem wieder online gehen.</p></li></ol></section>
  </main>
