@@ -1099,8 +1099,49 @@
  <div class="intro-hero">
    <div class="intro-hero-copy">
      <p class="intro-kicker">Polarstation AURORA</p>
-     <h1 id="introTitle">MISSION<br><span>AURORA</span></h1>
-     <p>Die Verbindung zur Forschungsstation ist unterbrochen. Nur du kannst ihre Software wieder zum Laufen bringen.</p>
+     <h1 id="introTitle">MISSION<br><span>AURORA</span></h1><script>(()=>{
+ const title=document.getElementById('introTitle');
+ const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+ const original=Array.from(title.childNodes);
+ const first=document.createElement('i'),second=title.querySelector('span');
+ first.style.cssText='display:inline-block;font:inherit;opacity:0';
+ first.textContent='MISSION';
+ title.setAttribute('aria-label','MISSION AURORA');
+ title.replaceChild(first,original[0]);
+ second.style.opacity='0';
+ let last=null,time=0;
+ function finish(){
+   title.replaceChildren(...original);
+   title.removeAttribute('aria-label');
+   second.textContent='AURORA';
+   second.style.removeProperty('opacity');
+   second.style.removeProperty('filter');
+ }
+ function tick(now){
+   if(document.hidden || !title.getClientRects().length){
+     last=null;requestAnimationFrame(tick);return;
+   }
+   if(last!==null)time+=Math.min(80,now-last);
+   last=now;
+   const t=time-180;
+   if(t>=2050){finish();return}
+   const x=Math.min(1,Math.max(0,t/680));
+   first.style.opacity=String(Math.min(1,x*1.6));
+   if(!reduced)first.style.transform='translateY('+(-.85*(1-x)**3)+'em)';
+   const y=Math.min(1,Math.max(0,(t-380)/440));
+   second.style.opacity=String(y);
+   if(t>=380 && t<1530){
+     const n=Math.floor((t-380)/(reduced?170:105));
+     second.textContent=Array.from('AURORA',(c,i)=>t>=720+i*150?c:reduced?'·':'01E7X3F9C4'[(n+i*3)%10]).join('');
+   }else if(t>=1530)second.textContent='AURORA';
+   if(t>=1500)second.style.filter='drop-shadow(0 0 '+(.11*Math.sin(Math.PI*(t-1500)/550))+'em #a8efa0aa)';
+   requestAnimationFrame(tick);
+ }
+ function start(){requestAnimationFrame(tick)}
+ if(document.readyState==='complete')start();
+ else window.addEventListener('load',start,{once:true});
+})();</script>
+     <p>Die Verbindung zur Forschungsstation ist unterbrochen.<br>Nur du kannst ihre Software wieder zum Laufen bringen.</p>
    </div>
  </div>
  <main class="intro-content">
