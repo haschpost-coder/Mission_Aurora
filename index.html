@@ -1067,10 +1067,27 @@
 #missionIntro .intro-top .logo{display:none}
 }
 @media(max-width:900px){#missionIntro .intro-content{padding:12px}#missionIntro li,#missionIntro .intro-section{padding:12px}}
+</style><style>
+#missionIntro li{position:relative;overflow-wrap:anywhere}
+#missionIntro .intro-phase-number{display:flex;align-items:center;justify-content:space-between;gap:3px;flex-wrap:wrap}
+#missionIntro li button{appearance:none;display:inline;background:none;border:0;padding:0;margin:0;font:inherit;color:inherit;letter-spacing:0;cursor:pointer;min-height:0}
+#missionIntro li button::after{content:'';position:absolute;inset:0;border-radius:8px}
+#missionIntro li button:disabled{cursor:default}
+#missionIntro li button:focus-visible::after{outline:2px solid white;outline-offset:2px}
+#missionIntro li.ready{border-color:var(--tone);background:#102f20;box-shadow:0 0 13px color-mix(in srgb,var(--tone) 48%,transparent);z-index:1}
+#missionIntro li.finished{border-left:4px solid #6be78b}
+#missionIntro li.finished button{color:#86f5a1}
+#missionIntro li:has(button:enabled:hover){background:#19412b;border-color:var(--tone)}
+@media(prefers-reduced-motion:no-preference){
+#missionIntro li.ready{animation:heartbeat 1s ease-in-out infinite}
+@keyframes heartbeat{
+0%,100%{box-shadow:0 0 3px 0 color-mix(in srgb,var(--tone) 40%,transparent),0 0 10px 0 color-mix(in srgb,var(--tone) 40%,transparent)}
+50%{box-shadow:0 0 9px 2px var(--tone),0 0 30px 5px color-mix(in srgb,var(--tone) 88%,transparent)}
+}}
 </style></head>
 <body>
 <section id="missionIntro" class="aurora-intro" aria-labelledby="introTitle">
- <header class="intro-top">
+ <header class="intro-top" hidden style="display:none">
    <div class="identity"><div class="logo" aria-hidden="true">&lt;/&gt;</div><div class="brand">Java · 10. Jahrgangsstufe</div></div>
    <div class="intro-status" id="introStatus" aria-live="polite">Stationssysteme: 0 von 20 online</div>
  <div class="intro-actions"><button type="button" id="introMissionSound" aria-pressed="true">Ton: an</button><button class="intro-start" id="startMission" type="button">Mission starten <span aria-hidden="true">→</span></button><span class="intro-progress" id="introProgress">60 Aufgaben · 20 Kapitel</span></div></header>
@@ -1694,8 +1711,27 @@ let ix=flat.findIndex(x=>x.ci===state.c&&x.ti===state.t);load(ix>=0&&canOpen(ix)
   document.getElementById('introStatus').textContent='Stationssysteme: '+online+' von '+chapters.length+' online';
   document.getElementById('introProgress').textContent=solved?'Dein Fortschritt: '+solved+' von '+flat.length+' Aufgaben gelöst':flat.length+' Aufgaben · '+chapters.length+' Kapitel';
   begin.textContent=(solved===flat.length?'Mission ansehen':solved||hasDraft?'Mission fortsetzen':'Mission starten')+' →';
+ 
+  const next=flat.findIndex(x=>!state.done[x.key]);
+  const active=state.mode==='free'&&!state.done[flat[current].key]?current:next;
+  intro.querySelectorAll('.intro-missions li').forEach((card,i)=>{
+   const p=missionPhases[i],done=phaseComplete(p);
+   const live=active>=0&&phaseIndex(flat[active].ci)===i;
+   const first=flat.findIndex(x=>x.ci===p.start);
+   const open=flat.findIndex((x,n)=>phaseIndex(x.ci)===i&&!state.done[x.key]&&canOpen(n));
+   const target=live?active:open>=0?open:first;
+   const locked=!canOpen(target);
+   card.classList.toggle('ready',live);
+   card.classList.toggle('finished',done);
+   let b=card.querySelector('button');
+   if(!b){b=document.createElement('button');b.type='button';card.querySelector('.intro-phase-number').append(b)}
+   b.disabled=locked;
+   b.textContent=done?'✓ Erledigt':live?(!solved&&!hasDraft?'Starten →':'Weiter →'):locked?'':'Öffnen →';
+   b.setAttribute('aria-label','Mission '+(i+1)+' · '+card.querySelector('strong').textContent+' · '+(done?'Erledigt, erneut ansehen':locked?'Noch gesperrt':b.textContent));
+   b.onclick=()=>{load(target);begin.click()};
+  });
  }
- function showIntro(){refresh();game.hidden=true;intro.hidden=false;window.scrollTo(0,0);begin.focus({preventScroll:true});}
+  function showIntro(){refresh();game.hidden=true;intro.hidden=false;window.scrollTo(0,0);(intro.querySelector('.ready button')||intro.querySelector('.finished button'))?.focus({preventScroll:true});}
  function showGame(){intro.hidden=true;game.hidden=false;window.scrollTo(0,0);document.querySelector('.chapter.active')?.scrollIntoView({block:'nearest'});home.focus({preventScroll:true});}
  begin.addEventListener('click',showGame);
  home.addEventListener('click',showIntro);
