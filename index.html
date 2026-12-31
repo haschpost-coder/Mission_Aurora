@@ -1134,6 +1134,103 @@
 .dialog-value+.dialog-value{margin-top:4px}
 @keyframes auroraInputFlash{0%,100%{box-shadow:none}25%{box-shadow:0 0 13px #ffcd63d9,inset 0 0 13px #ffcd6340}}
 @media(prefers-reduced-motion:no-preference){#panel .dialog-sample.input-flash{animation:auroraInputFlash 1s ease-out 1}}
+</style><style>@media(min-width:1200px) and (min-height:570px) and (max-height:1270px){
+#gameApp{--fs:clamp(12px,min(1vw,1.66dvh),16px);--gap:clamp(4px,.75dvh,10px);height:100dvh;min-height:0}
+#gameApp .top{padding:var(--gap) 1vw;gap:1vw;min-height:0}
+#gameApp .top .mission-lamps{flex-basis:30vw;min-width:0}
+#gameApp .top .mission-lamp{min-height:0;padding:2px;gap:1px}
+#gameApp .top .lamp-icon{scale:.8;margin:-2px 0}
+#gameApp .top .lamp-caption{font-size:clamp(9px,.74vw,12px)}
+#gameApp .top .topright{gap:.65vw}
+#gameApp .top .topright button{padding:6px .6vw;font-size:var(--fs)}
+#gameApp .layout{grid-template-columns:clamp(212px,16vw,320px) minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+#gameApp .layout .sidebar{margin:var(--gap) 0 var(--gap) .5vw;padding:3px}
+#gameApp .sidebar .chapters{display:grid;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,1fr);padding:0 3px;gap:0}
+#gameApp .sidebar .chapter-group{padding:0 3px;font-size:clamp(9px,min(.75vw,1.24dvh),12px);line-height:1.08;letter-spacing:0;display:flex;align-items:center;margin:0}
+#gameApp .sidebar .chapters .chapter{min-height:0;padding:0 3px;font-size:clamp(12px,min(1vw,1.7dvh),16px);gap:5px;margin:0;line-height:1.1}
+#gameApp .sidebar .chapter .status{width:clamp(13px,1.95dvh,20px);height:clamp(13px,1.95dvh,20px);font-size:12px}
+#gameApp .workspace{padding:var(--gap) .65vw;gap:var(--gap);min-height:0}
+#gameApp .workspace .phase-brief{padding:.52dvh .7vw}
+#gameApp .phase-heading #phaseTitle{font-size:clamp(15px,2.1dvh,22px)}
+#gameApp #phaseGoal{font-size:var(--fs);line-height:1.23;margin:.35dvh 0}
+#gameApp #phaseSteps{margin:0;gap:4px}
+#gameApp #phaseSteps li{font-size:clamp(10px,1.34dvh,13px);padding:2px 5px;line-height:1.18}
+#gameApp .workspace .missionhead{min-height:0;padding:.6dvh .7vw;grid-template-columns:minmax(0,1.8fr) minmax(184px,.8fr) minmax(0,1fr);--station-gap:1vw;row-gap:0}
+#gameApp .missionhead>div:first-child{max-height:16.5dvh;overflow:auto;scrollbar-width:thin}
+#gameApp #module{font-size:clamp(17px,2.45dvh,27px);line-height:1.12;margin:2px 0}
+#gameApp #eyebrow{font-size:clamp(9px,1.25dvh,12px);margin:0}
+#gameApp #story{font-size:var(--fs);line-height:1.22;margin:0}
+#gameApp #missionHandoff{font-size:clamp(10px,1.3dvh,13px);line-height:1.19;margin:3px 0 0}
+#gameApp .missionhead .station{padding:.6dvh .45vw}
+#gameApp .station .stationtitle{font-size:clamp(10px,1.26dvh,13px);gap:3px;margin:0;line-height:1.2}
+#gameApp .station #modules{margin:.5dvh 0;gap:3px}
+#gameApp .station .module{height:clamp(6px,1dvh,12px);min-height:0}
+#gameApp .station .station-stages,#gameApp .station .stationlegend{margin:.4dvh 0 0;line-height:1.1}
+#gameApp .station .station-stage{padding:2px;font-size:10px;min-height:0;height:auto}
+#gameApp #finish{padding:2px .65vw;font-size:12px;line-height:1.1}
+#gameApp #finaleReplay{padding:3px 8px;font-size:12px}
+#gameApp #tasknav button{padding:.45dvh .7vw;min-height:0;font-size:var(--fs);line-height:1.2}
+#gameApp .workspace .board{min-height:0;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:.8vw;container-type:size}
+#gameApp .board .card{min-height:0;border-width:clamp(5px,.8dvh,10px)}
+#gameApp .board .cardtop{min-height:0;padding:.55dvh .65vw}
+#gameApp .board .cardtop h3{font-size:var(--fs);line-height:1.15}
+#gameApp .board .workstation .task{padding:.55dvh .65vw;min-height:0;max-height:39cqh;overflow:auto;scrollbar-width:thin}
+#gameApp .board .task-heading{margin:0 0 .45dvh}
+#gameApp #tasktitle{font-size:clamp(16px,2.15dvh,22px);line-height:1.15}
+#gameApp .workstation #taskDisplay{min-height:0;padding:.65dvh .65vw}
+#gameApp .workstation #taskDisplay #description{font-size:clamp(12px,min(1vw,1.67dvh),16px);line-height:1.32}
+#gameApp .board .workstation .fixture{padding:.35dvh .55vw;max-height:14cqh;overflow:auto;min-height:0;scrollbar-width:thin}
+#gameApp .board .fixture p,#gameApp .board .fixture pre{margin:0;font-size:var(--fs);line-height:1.22}
+#gameApp .board .editorwrap,#gameApp .board #codeScreen,#gameApp .board #code{min-height:0}
+#gameApp .board #code,#gameApp .board #syntaxMirror,#gameApp .board #nums{font-size:clamp(13px,1.7dvh,17px);line-height:1.4;padding-block:.7dvh}
+#gameApp .board .workstation .actions{min-height:0;padding:.55dvh .55vw;gap:6px}
+#gameApp .board .actions .btn,#gameApp .board .tabs button{padding:.55dvh .55vw;font-size:var(--fs);min-height:0;line-height:1.18}
+#gameApp .board .camera-bezel,#gameApp .board .laptop-base{height:1dvh;min-height:0}
+#gameApp .board .right{gap:.45dvh}
+#gameApp .board .tabs{padding:.4dvh .45vw;gap:3px}
+#gameApp .board #panel{padding:.7dvh .5vw;min-height:0;overflow:auto}
+#gameApp .board #panel .output-group,#gameApp .board #panel .dialog-sample{padding:.55dvh .55vw}
+#gameApp .board #panel .output-group.expected{margin-top:.7dvh}
+#gameApp .board #panel .dialog-sample{margin-bottom:.7dvh}
+#gameApp .board #panel .output-group pre{font-size:clamp(13px,1.7dvh,17px);line-height:1.25;min-height:1.25em}
+#gameApp .board #feedback,#gameApp .board #hintbox{padding:.55dvh .55vw;max-height:18cqh;overflow:auto;font-size:var(--fs);line-height:1.25}
+#gameApp .board .monitor-bezel{height:1.5dvh;min-height:0}
+#gameApp .board .monitor-stand{height:2dvh;min-height:0}
+}
+@media(min-width:1200px) and (min-height:570px) and (max-height:700px){
+#gameApp .workspace .missionhead>div:first-child{max-height:15dvh}
+#gameApp .board .monitor-stand,#gameApp .board .monitor-bezel,#gameApp .board .laptop-base,#gameApp .board .camera-bezel{display:none}
+}
+@media(min-width:1200px) and (min-height:901px){
+#gameApp .top .lamp-icon{scale:1;margin:0}
+}
+
+@media(min-width:1200px) and (min-height:570px) and (max-height:1270px){
+#gameApp .board .workstation>.cardtop{min-height:0;padding:.4dvh .7vw}
+#gameApp .board .workstation .cardtop .badge{padding:2px 6px}
+#gameApp .board .monitor-stand{margin:0;height:2.4dvh}
+#gameApp .board .monitor-stand::before{height:80%;top:-1px}
+#gameApp .board .monitor-stand::after{height:25%;bottom:1px}
+#gameApp .board .workstation .task{max-height:42cqh}
+#gameApp .workstation #taskDisplay #description{line-height:1.26}
+#gameApp .sidebar .chapters .chapter{font-size:clamp(11px,min(.93vw,1.63dvh),16px)}
+#gameApp .sidebar .chapters .chapter small{font-size:10px}
+#gameApp .workspace .missionhead{grid-template-columns:minmax(0,2.1fr) minmax(180px,.73fr) minmax(0,1.1fr)}
+#gameApp .missionhead>div:first-child{max-height:18dvh}
+#gameApp .board .workstation .task,#gameApp .missionhead>div:first-child{scrollbar-color:#7baa76 #102516}
+}
+@media(min-width:1200px) and (max-height:700px) and (min-height:570px){
+#gameApp .sidebar .chapters .chapter{font-size:11px}
+#gameApp .workspace .missionhead{grid-template-columns:minmax(0,2.3fr) minmax(180px,.73fr) minmax(0,1fr)}
+}
+@media(min-width:1200px) and (min-height:701px) and (max-height:1270px){
+#gameApp .workspace .missionhead>div:first-child{max-height:20dvh}
+#gameApp .board .workstation .task{max-height:46cqh}
+#gameApp .board .workstation .laptop-base{margin-inline:0;width:100%;height:max(10px,1dvh)}
+}
+@media(min-width:1200px) and (max-width:1450px) and (min-height:570px){
+#gameApp .sidebar .chapter span:nth-child(2){letter-spacing:-.025em}
+}
 </style></head>
 <body>
 <section id="missionIntro" class="aurora-intro" aria-labelledby="introTitle">
